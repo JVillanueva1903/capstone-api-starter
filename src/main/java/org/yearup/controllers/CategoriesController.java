@@ -76,27 +76,15 @@ public class CategoriesController
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
-    public Category updateCategory(@PathVariable int id, @RequestBody Category category)
+// PUT: Update an existing category (ADMIN only)
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public Category updateCategory(@PathVariable int id,
+                                   @RequestBody Category category)
     {
-        // update the category by id and return the updated category (200 OK)
-        @PutMapping("/{id}")
-        @PreAuthorize("hasRole('ADMIN')")
-        public Category updateCategory(
-        @PathVariable int id,
-        @RequestBody Category category)
-        {
-            return categoryService.updateCategory(id, category);
-        }
+        return categoryService.updateCategory(id, category);
     }
 
 
     // add annotation to call this method for a DELETE action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
-    @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Void> deleteCategory(@PathVariable int id)
-    {
-        categoryService.deleteCategory(id);
-
-        return ResponseEntity.noContent().build();
-    }
