@@ -54,7 +54,7 @@ public class CategoryService
     }
 
     public Category updateCategory(int id, Category category) {
-
+        return null;
     }
 
     public void deleteCategory(int id) {
