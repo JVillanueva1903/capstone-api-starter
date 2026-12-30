@@ -5,15 +5,17 @@ import org.yearup.models.Profile;
 import org.yearup.repository.ProfileRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import org.yearup.repository.UserRepository;
 
 @Service
 public class ProfileService
 {
     private final ProfileRepository profileRepository;
-
-    public ProfileService(ProfileRepository profileRepository)
+    private final UserRepository userRepository;
+    public ProfileService(ProfileRepository profileRepository, UserRepository userRepository)
     {
         this.profileRepository = profileRepository;
+        this.userRepository = userRepository;
     }
 
     public Profile create(Profile profile)
@@ -21,12 +23,34 @@ public class ProfileService
         return profileRepository.save(profile);
     }
 
-    public Profile getProfileByUsername(String name) {
-        return null;
+    public Profile getProfileByUsername(String name)
+    {
+        var user = userRepository.findByUsername(name);
+
+        if (user == null)
+        {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "User not found"
+            );
+        }
+
+        return getProfileByUserId(user.getId());
     }
 
-    public Profile updateProfile(String name, Profile profile) {
-        return null;
+    public Profile updateProfile(String name, Profile profile)
+    {
+        var user = userRepository.findByUsername(name);
+
+        if (user == null)
+        {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "User not found"
+            );
+        }
+
+        return updateProfile(user.getId(), profile);
     }
     public Profile getProfileByUserId(int userId) {
 
