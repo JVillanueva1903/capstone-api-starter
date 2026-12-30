@@ -34,14 +34,11 @@ public class CategoriesController
     // create an Autowired constructor to inject the categoryService and productService
 
     // add the appropriate annotation for a get action
+    // GET: Retrieve all categories
+    @GetMapping
     public List<Category> getAll()
     {
-        // find and return all categories
-        @GetMapping
-        public List<Category> getAll()
-        {
-            return categoryService.getAllCategories();
-        }
+        return categoryService.getAllCategories();
     }
 
     // add the appropriate annotation for a get action
