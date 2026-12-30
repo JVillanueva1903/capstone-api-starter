@@ -76,14 +76,16 @@
 
 - Java 17
 - IntelliJ IDEA
+- Insomina
+- MySQL
 <!-- Add anything else you used: a library, Maven plugins, an external tool. For a console app this list is short. That is fine. -->
 
 ## Demo
 
-![Main menu](C:\Users\bluep\OneDrive\Year Up\Pluralsight\capstones\Locos-Tacos\images\Screenshot 2026-12-04 035346.png)
+![Main menu]()
 
-![One feature in action](C:\Users\bluep\OneDrive\Year Up\Pluralsight\capstones\Locos-Tacos\images\Screenshot 2026-12-04 040501.png)
-![The Result Of Action](C:\Users\bluep\OneDrive\Year Up\Pluralsight\capstones\Locos-Tacos\images\Screenshot 2026-12-04 040501.png)
+![One feature in action]()
+![The Result Of Action]()
 <!-- Pictures of the app running: the console for a console app, Insomnia or Swagger for an API.
      Screenshots are enough; a GIF is a bonus.
      1. Create a folder named `images` at the project root, next to `pom.xml`.
@@ -116,8 +118,8 @@
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
--
--
+- Complete Phase 5 and have more design to the project
+- Take things little by little and do things one at a time
 
 ## Resources
 
