@@ -34,9 +34,9 @@
      As a [type of user], I want [some goal] so that [some reason].
      Same text as the cards on your GitHub project board. -->
 
--
+- A user wants to have a functional store so that they can sell games to customers
 
--
+-A user wants to be able to order a game from the created store so that they can enjoy their purchased game
 
 -
 
@@ -82,9 +82,9 @@
 
 ## Demo
 
-![Main menu]()
+![Main menu]![Screenshot 2026-12-31 034128.png](../../../../../../Pictures/Screenshots/Screenshot%202026-12-31%20034128.png)
 
-![One feature in action]()
+![One feature in action]()![Screenshot 2026-12-31 035414.png](../../../../../../Pictures/Screenshots/Screenshot%202026-12-31%20035414.png)
 ![The Result Of Action]()
 <!-- Pictures of the app running: the console for a console app, Insomnia or Swagger for an API.
      Screenshots are enough; a GIF is a bonus.
