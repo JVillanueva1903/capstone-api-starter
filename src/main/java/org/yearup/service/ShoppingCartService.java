@@ -7,6 +7,9 @@ import org.yearup.models.CartItem;
 import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 @Service
@@ -44,17 +47,80 @@ public class ShoppingCartService
 
         return cart;
     }
+    @Transactional
+    public ShoppingCart updateProduct(int id, int productId, int quantity)
+    {
+        if (quantity < 1)
+        {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Quantity must be at least 1"
+            );
+        }
 
-    public ShoppingCart updateProduct(int id, int productId, int quantity) {
-        return null;
+        CartItem cartItem =
+                shoppingCartRepository.findByUserIdAndProductId(
+                        id, productId
+                );
+
+        if (cartItem == null)
+        {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Product not found in cart"
+            );
+        }
+
+        cartItem.setQuantity(quantity);
+
+        shoppingCartRepository.save(cartItem);
+
+        return getByUserId(id);
     }
 
-    public ShoppingCart clearCart(int id) {
-        return null;
-    }
 
-    public ShoppingCart addProduct(int id, int productId) {
-        return null;
+        @Transactional
+        public ShoppingCart clearCart(int id)
+        {
+            shoppingCartRepository.deleteByUserId(id);
+
+            return getByUserId(id);
+        }
+
+    @Transactional
+    public ShoppingCart addProduct(int id, int productId)
+    {
+        Product product = productService.getById(productId);
+
+        if (product == null)
+        {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Product not found"
+            );
+        }
+
+        CartItem cartItem =
+                shoppingCartRepository.findByUserIdAndProductId(
+                        id, productId
+                );
+
+        if (cartItem == null)
+        {
+            cartItem = new CartItem();
+
+            cartItem.setUserId(id);
+            cartItem.setProductId(productId);
+            cartItem.setQuantity(1);
+        }
+        else
+        {
+            cartItem.setQuantity(cartItem.getQuantity() + 1);
+        }
+
+        shoppingCartRepository.save(cartItem);
+
+        return getByUserId(id);
     }
 
     // add additional methods here
