@@ -1,7 +1,7 @@
 package org.yearup.service;
-
-import jakarta.persistence.criteria.Order;
-
+import org.springframework.stereotype.Service;
+import org.yearup.models.Order;
+@Service
 public class OrderService {
 
     public Order checkout() {
