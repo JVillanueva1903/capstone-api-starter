@@ -59,7 +59,21 @@ public class ShoppingCartController
             @PathVariable int productId,
             Principal principal)
     {
+        if (principal == null)
+        {
+            return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .build();
+        }
+
         User user = userService.getByUsername(principal.getName());
+
+        if (user == null)
+        {
+            return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .build();
+        }
 
         ShoppingCart cart =
                 shoppingCartService.addProduct(user.getId(), productId);
