@@ -45,5 +45,17 @@ public class ShoppingCartService
         return cart;
     }
 
+    public ShoppingCart updateProduct(int id, int productId, int quantity) {
+        return null;
+    }
+
+    public ShoppingCart clearCart(int id) {
+        return null;
+    }
+
+    public ShoppingCart addProduct(int id, int productId) {
+        return null;
+    }
+
     // add additional methods here
 }
