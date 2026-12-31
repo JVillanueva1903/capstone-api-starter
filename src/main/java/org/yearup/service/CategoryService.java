@@ -1,10 +1,12 @@
 package org.yearup.service;
 
 import org.springframework.stereotype.Service;
-import org.yearup.models.Category;
-import org.yearup.repository.CategoryRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+
+import org.yearup.models.Category;
+import org.yearup.repository.CategoryRepository;
+
 import java.util.List;
 
 @Service
@@ -17,48 +19,66 @@ public class CategoryService
         this.categoryRepository = categoryRepository;
     }
 
+    // Retrieve all categories
     public List<Category> getAllCategories()
     {
-        // get all categories
-        return null;
+        return categoryRepository.findAll();
     }
 
+    // Retrieve category by ID
     public Category getById(int categoryId)
     {
-        // get category by id
-        return null;
+        return categoryRepository.findById(categoryId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Category not found"
+                        ));
     }
 
+    // Create a new category
     public Category create(Category category)
     {
-        // create a new category
-        return null;
+        return categoryRepository.save(category);
     }
 
+    // Update an existing category
     public Category update(int categoryId, Category category)
     {
-        // update category and return the updated category
-        return null;
+        Category existingCategory = getById(categoryId);
+
+        existingCategory.setName(category.getName());
+        existingCategory.setDescription(category.getDescription());
+
+        return categoryRepository.save(existingCategory);
     }
 
+    // Delete a category
     public void delete(int categoryId)
     {
-        // delete category
+        Category existingCategory = getById(categoryId);
+
+        categoryRepository.delete(existingCategory);
     }
 
-    public Category getCategoryById(int id) {
-        return null;
+    // Methods used by CategoriesController
+    public Category getCategoryById(int id)
+    {
+        return getById(id);
     }
 
-    public Category addCategory(Category category) {
-        return null;
+    public Category addCategory(Category category)
+    {
+        return create(category);
     }
 
-    public Category updateCategory(int id, Category category) {
-        return null;
+    public Category updateCategory(int id, Category category)
+    {
+        return update(id, category);
     }
 
-    public void deleteCategory(int id) {
-
+    public void deleteCategory(int id)
+    {
+        delete(id);
     }
 }
