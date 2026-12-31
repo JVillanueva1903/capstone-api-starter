@@ -10,7 +10,7 @@
      Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
 
 ## Description of the Project
-
+A Viedo game store with various games and Accessories to purchase users can also make an account within the store
 <!-- Three to five sentences. What the application does, who uses it, what problem it solves.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
 
@@ -25,8 +25,8 @@
      - Shows every product in the store
      - Searches products by name (bonus) -->
 
--  A Store to purchase viedo games from
--  a veriety of games to select from
+-  A Store to purchase viedo games from and accessories
+-  a veriety of games to select from console for computer
 
 ## User Stories
 
@@ -109,11 +109,13 @@
      demo day and what you talk about in an interview. -->  
 
 ```java 
-  
+  import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional
         
         
 ```
-
+I am proud of this code because it imports the results from insomnia to my seprate store project from its HttpStatus and gatters all infomation once the project runs
 ## Future Work
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
