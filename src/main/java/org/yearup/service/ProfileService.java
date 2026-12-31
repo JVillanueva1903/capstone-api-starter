@@ -6,6 +6,7 @@ import org.yearup.repository.ProfileRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.repository.UserRepository;
+import org.yearup.models.User;
 
 @Service
 public class ProfileService
